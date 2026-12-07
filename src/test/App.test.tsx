@@ -58,5 +58,14 @@ describe("App", () => {
 
     await user.click(within(amountHeader).getByRole("button"));
     expect(amountHeader).toHaveAttribute("aria-sort", "ascending");
+    // The arrow is drawn for the eye only; the button's name stays the column name.
+    expect(within(amountHeader).getByRole("button")).toHaveAccessibleName("Amount");
+  });
+
+  it("puts the table in a named region that the keyboard can scroll", () => {
+    render(<App />);
+    const region = screen.getByRole("region", { name: "Transactions table" });
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(within(region).getByRole("table")).toBeInTheDocument();
   });
 });
