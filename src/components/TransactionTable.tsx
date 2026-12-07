@@ -85,7 +85,7 @@ export function TransactionTable({ transactions }: TransactionTableProps) {
         Showing {visible.length} of {transactions.length} transactions
       </p>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Transactions table">
         <table>
           <thead>
             <tr>
@@ -100,7 +100,10 @@ export function TransactionTable({ transactions }: TransactionTableProps) {
                 >
                   <button type="button" className="sort-button" onClick={() => toggleSort(column.key)}>
                     {column.label}
-                    {sortKey === column.key ? (sortDirection === "asc" ? " ▲" : " ▼") : ""}
+                    {/* aria-sort already tells screen readers the direction */}
+                    <span aria-hidden="true">
+                      {sortKey === column.key ? (sortDirection === "asc" ? " ▲" : " ▼") : ""}
+                    </span>
                   </button>
                 </th>
               ))}
